@@ -1,0 +1,241 @@
+import type { DesktopShortcut } from "@/types/window";
+
+export interface ProjectItem {
+  id: string;
+  name: string;
+  category: "Full Stack" | "Front-end" | "Back-end";
+  year: string;
+  summary: string;
+  stack: string[];
+  image: string;
+  repoUrl: string;
+  liveUrl?: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  items: {
+    name: string;
+    level: number;
+    note: string;
+  }[];
+}
+
+export interface CertificationItem {
+  year: string;
+  name: string;
+}
+
+export interface PhotoItem {
+  id: string;
+  src: string;
+  title: string;
+  caption: string;
+  date: string;
+}
+
+export const PROFILE = {
+  name: "Edson Araújo",
+  role: "Desenvolvedor Full Stack",
+  location: "Santos, São Paulo - Brasil",
+  company: "AGE Technology",
+  education: "Engenharia da Computação (Faculdade Descomplica)",
+  avatar: "/photos/festaJunina.jpg",
+  resumePdf: "/docs/Curriculo-Edson-Araujo.pdf",
+  osEdition: "Portfólio OS",
+  processor: "Java / Spring, React, Next.js e TypeScript",
+  memory: "3+ anos de experiência | 1000+ commits",
+  systemType: "Desenvolvimento Full Stack (64 bits)",
+  bio: [
+    "Eu sou desenvolvedor Web em Santos, São Paulo - Brasil. Meu foco durante anos foi desenvolvimento Full Stack Java com Spring e React. Atualmente também atuo em projetos com Next.js, TypeScript e TailwindCSS para criar boas experiências de usuário.",
+    "Passei a maior parte da minha vida interessado em tecnologia e comida, sempre construindo coisas com ambos. Na adolescência eu era o típico nerd de computador: mexia com hardware, montava PCs, modificava jogos, fazia sites em WordPress e jogava bastante. A maior parte disso ainda é verdade hoje em dia.",
+  ],
+  email: "edsonaraujo.dev@gmail.com",
+  github: "https://github.com/edsonarauj0",
+  linkedin: "https://www.linkedin.com/in/edson-alves-araujo/",
+  instagram: "https://www.instagram.com/edsonaraujo013/",
+  twitter: "https://twitter.com/eu_edsonaraujo",
+};
+
+export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
+  {
+    id: "about",
+    label: "Sobre Mim",
+    description: "Perfil profissional, experiência e currículo",
+  },
+  {
+    id: "projects",
+    label: "Meus Projetos",
+    description: "Projetos desenvolvidos",
+  },
+  {
+    id: "photos",
+    label: "Minhas Fotos",
+    description: "Galeria de fotos",
+  },
+  {
+    id: "skills",
+    label: "Habilidades",
+    description: "Tecnologias, ferramentas e certificações",
+  },
+  {
+    id: "contact",
+    label: "Contato",
+    description: "Redes sociais e e-mail",
+  },
+  {
+    id: "readme",
+    label: "Leia-me.txt",
+    description: "Notas de boas-vindas",
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "management-system",
+    name: "Sistema de Gerenciamento",
+    category: "Full Stack",
+    year: "2024",
+    summary:
+      "Sistema de gerenciamento de projetos hospedado na AWS e desenvolvido com Spring, Java, SQL, TailwindCSS, shadcn/ui e React.",
+    stack: ["AWS", "Spring", "Java", "MySQL", "React", "TailwindCSS", "shadcn/ui"],
+    image: "/projects/managementSystem.png",
+    repoUrl: "https://github.com/edson-araujo/systemManagement-frontend",
+    liveUrl: "http://systemmanagementedson.s3-website.us-east-2.amazonaws.com",
+  },
+  {
+    id: "site-portfolio",
+    name: "Site Portfólio",
+    category: "Front-end",
+    year: "2024",
+    summary:
+      "Site desenvolvido para mostrar meu trabalho, linha do tempo, currículo multilíngue e projetos pessoais.",
+    stack: ["TypeScript", "Next.js", "React", "TailwindCSS", "i18next"],
+    image: "/projects/siteportfolio.png",
+    repoUrl: "https://github.com/edson-araujo/website-edsonaraujo",
+    liveUrl: "https://www.edsonaraujo.tech",
+  },
+  {
+    id: "helpdesk",
+    name: "HelpDesk",
+    category: "Full Stack",
+    year: "2022",
+    summary:
+      "Sistema de atendimento e administração de chamados desenvolvido com Java, Spring Boot, TypeScript e MySQL.",
+    stack: ["Java", "Spring", "TypeScript", "MySQL", "Vercel"],
+    image: "/projects/helpdesk.png",
+    repoUrl: "https://github.com/edson-araujo/HelpDesk-backend",
+    liveUrl: "https://help-desk-front-end.vercel.app/login",
+  },
+  {
+    id: "rh-system",
+    name: "Sistema de RH",
+    category: "Full Stack",
+    year: "2022",
+    summary:
+      "Sistema para o setor de Recursos Humanos com cadastro e listagem de funcionários, setores e cargos.",
+    stack: ["Java", "Spring", "JavaScript", "Bootstrap", "MySQL"],
+    image: "/projects/RHSystem.png",
+    repoUrl: "https://github.com/edson-araujo/sistemaRH",
+  },
+  {
+    id: "crud-java",
+    name: "CRUD em Java",
+    category: "Back-end",
+    year: "2022",
+    summary:
+      "Projeto de cadastro e gerenciamento de exames feito com Java, Struts, JavaScript e SQL com relacionamentos.",
+    stack: ["Java", "Struts", "JavaScript", "MySQL"],
+    image: "/projects/crudJava.png",
+    repoUrl: "https://github.com/edson-araujo/CRUD-Exames",
+  },
+  {
+    id: "secret-number",
+    name: "Jogo Número Secreto",
+    category: "Front-end",
+    year: "2021",
+    summary:
+      "Jogo em que você fala um número entre 0 e 1000 para adivinhar o número sorteado, recebendo dicas se é maior ou menor.",
+    stack: ["JavaScript", "CSS3", "HTML5"],
+    image: "/projects/jogo-numero-secreto.png",
+    repoUrl: "https://github.com/edson-araujo/jogo-numero-secreto",
+    liveUrl: "https://jogo-numero-secreto-blue-nine.vercel.app/",
+  },
+  {
+    id: "bikcraft",
+    name: "Site Vendas de Bicicletas",
+    category: "Front-end",
+    year: "2020",
+    summary:
+      "Site para uma empresa fictícia de vendas de bicicletas, aplicando conceitos de UI/UX e layout responsivo.",
+    stack: ["JavaScript", "CSS3", "HTML5"],
+    image: "/projects/bikecraft.png",
+    repoUrl: "https://github.com/edson-araujo/projeto-bikcraft-master",
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "languages",
+    label: "Linguagens",
+    items: [
+      { name: "Java", level: 92, note: "Spring, Struts, APIs e testes" },
+      { name: "TypeScript e JavaScript (ES6+)", level: 90, note: "Front-end, tipagem e integrações" },
+      { name: "SQL / MySQL", level: 86, note: "Modelagem relacional e consultas" },
+      { name: "HTML5, CSS3 e Sass", level: 92, note: "Layouts responsivos e UI/UX" },
+      { name: "PHP e Markdown", level: 74, note: "Projetos Laravel e documentação" },
+    ],
+  },
+  {
+    id: "frameworks",
+    label: "Frameworks & Libs",
+    items: [
+      { name: "React.js e Next.js", level: 92, note: "SPAs, App Router e SSR" },
+      { name: "Spring Boot", level: 90, note: "APIs REST e back-end corporativo" },
+      { name: "TailwindCSS e Bootstrap", level: 90, note: "Estilização e shadcn/ui" },
+      { name: "Node.js e Laravel", level: 78, note: "Serviços web e sistemas de gestão" },
+      { name: "JUnit, Mockito e Jest", level: 82, note: "Testes unitários no back e front" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Cloud & Ferramentas",
+    items: [
+      { name: "AWS e Vercel", level: 82, note: "S3, hospedagem e web services" },
+      { name: "Git e GitHub", level: 90, note: "Versionamento, code review e Scrum" },
+      { name: "IntelliJ IDEA, Eclipse e DevTools", level: 88, note: "Desenvolvimento e debug" },
+      { name: "Figma, Photoshop e Illustrator", level: 78, note: "Protótipos e edição visual" },
+      { name: "Postman, NPM, WordPress e FTP", level: 84, note: "Testes de API e publicação" },
+    ],
+  },
+  {
+    id: "extras",
+    label: "Idiomas",
+    items: [
+      { name: "Português", level: 100, note: "Nativo" },
+      { name: "Inglês", level: 68, note: "Intermediário" },
+      { name: "Francês", level: 32, note: "Básico" },
+    ],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  { year: "2024", name: "DIO - Aceleração Avanade Spring Boot" },
+  { year: "2024", name: "DIO - Formação TypeScript Full Stack Developer" },
+  { year: "2024", name: "DIO - Java AI Powered" },
+  { year: "2023", name: "Alura - Certificação Java" },
+  { year: "2023", name: "Alura - Desenvolva aplicações Web com JavaScript" },
+  { year: "2023", name: "Alura - SQL com MySQL: manipule e consulte dados" },
+  { year: "2022", name: "Origamid - React Completo" },
+  { year: "2022", name: "Origamid - JavaScript Completo ES6+" },
+  { year: "2021", name: "Origamid - UI Design Avançado e CSS com SASS" },
+];
+
+export const INITIAL_README_TEXT = `Edson Araújo - Portfólio
+
+E aí! Bem-vindo ao meu portfólio.
+Sou desenvolvedor Full Stack em Santos - SP, trabalhando com Java, Spring, React, Next.js, TypeScript, SQL e AWS.
+
+Clique duas vezes nos ícones da área de trabalho ou abra o menu Iniciar para ver meus projetos, fotos, habilidades e contato.
+`;
