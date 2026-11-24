@@ -1,5 +1,12 @@
 [
   {
+    "id": "edson-toca",
+    "src": "/photos/euDeToca.jpg",
+    "title": "Foto corporativa",
+    "caption": "Foto corporativa.",
+    "date": "Fotografia"
+  },
+  {
     "id": "edson-festa-junina",
     "src": "/photos/festaJunina.jpg",
     "title": "Festa Junina",

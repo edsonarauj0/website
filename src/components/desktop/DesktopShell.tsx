@@ -17,6 +17,7 @@ import { ProjectsApp } from "@/components/apps/ProjectsApp";
 import { PhotosPlayerApp } from "@/components/apps/PhotosPlayerApp";
 import { SkillsApp } from "@/components/apps/SkillsApp";
 import { ContactApp } from "@/components/apps/ContactApp";
+import { MinesweeperApp } from "@/components/apps/MinesweeperApp";
 
 function renderAppContent(id: AppId): ReactNode {
   switch (id) {
@@ -32,6 +33,8 @@ function renderAppContent(id: AppId): ReactNode {
       return <SkillsApp />;
     case "contact":
       return <ContactApp />;
+    case "minesweeper":
+      return <MinesweeperApp />;
   }
 }
 

@@ -41,7 +41,7 @@ export const PROFILE = {
   location: "Santos, São Paulo - Brasil",
   company: "AGE Technology",
   education: "Engenharia da Computação (Faculdade Descomplica)",
-  avatar: "/photos/festaJunina.jpg",
+  avatar: "/photos/euDeToca.jpg",
   resumePdf: "/docs/Curriculo-Edson-Araujo.pdf",
   osEdition: "Portfólio OS",
   processor: "Java / Spring, React, Next.js e TypeScript",
@@ -88,6 +88,11 @@ export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
     id: "readme",
     label: "Leia-me.txt",
     description: "Notas de boas-vindas",
+  },
+  {
+    id: "minesweeper",
+    label: "Campo Minado",
+    description: "Joguinho clássico dos anos 2000",
   },
 ];
 

@@ -7,7 +7,9 @@ export type Win7Sound =
   | "windowOpen"
   | "windowClose"
   | "minimize"
-  | "startMenu";
+  | "startMenu"
+  | "boom"
+  | "victory";
 
 const CUSTOM_SOUND_URLS: Partial<Record<Win7Sound, string>> = {};
 
@@ -222,6 +224,29 @@ function synthesizeSound(ctx: AudioContext, sound: Win7Sound) {
     case "startMenu": {
       playBellTone(ctx, master, 783.99, now, 0.2, 0.09, "sine");
       playBellTone(ctx, master, 1174.66, now + 0.045, 0.26, 0.08, "sine");
+      break;
+    }
+
+    case "boom": {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.42);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.46);
+      break;
+    }
+
+    case "victory": {
+      playBellTone(ctx, master, 523.25, now, 0.26, 0.14, "sine");
+      playBellTone(ctx, master, 659.25, now + 0.1, 0.28, 0.15, "sine");
+      playBellTone(ctx, master, 783.99, now + 0.2, 0.34, 0.16, "sine");
+      playBellTone(ctx, master, 1046.5, now + 0.32, 0.65, 0.18, "sine");
       break;
     }
   }

@@ -221,5 +221,31 @@ export function AppIcon({ id, size = 38, className }: { id: AppId; size?: number
           <circle cx="25" cy="10" r="1.4" fill="#d9f0ff" />
         </svg>
       );
+
+    case "minesweeper":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <linearGradient id="mineTile" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9de6ff" />
+              <stop offset="50%" stopColor="#2f8ae0" />
+              <stop offset="100%" stopColor="#0f478a" />
+            </linearGradient>
+            <radialGradient id="mineSphere" cx="35%" cy="32%" r="65%">
+              <stop offset="0%" stopColor="#7b93ab" />
+              <stop offset="45%" stopColor="#263547" />
+              <stop offset="100%" stopColor="#0b131e" />
+            </radialGradient>
+          </defs>
+          <rect x="6" y="6" width="36" height="36" rx="6" fill="url(#mineTile)" stroke="#d9f3ff" strokeWidth="1.5" />
+          <path d="M8 8h32v11c-10 4-22 4-32 0V8z" fill="#ffffff" fillOpacity="0.28" />
+          <line x1="24" y1="11" x2="24" y2="37" stroke="#0d1826" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="11" y1="24" x2="37" y2="24" stroke="#0d1826" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="15" y1="15" x2="33" y2="33" stroke="#0d1826" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="33" y1="15" x2="15" y2="33" stroke="#0d1826" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="24" cy="24" r="9.5" fill="url(#mineSphere)" stroke="#070e18" strokeWidth="1.2" />
+          <circle cx="20.8" cy="20.6" r="2.6" fill="#ffffff" fillOpacity="0.85" />
+        </svg>
+      );
   }
 }

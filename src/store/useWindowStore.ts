@@ -120,6 +120,19 @@ const INITIAL_WINDOWS: Record<AppId, WindowState> = {
     minWidth: 380,
     minHeight: 340,
   },
+  minesweeper: {
+    id: "minesweeper",
+    title: "Campo Minado",
+    taskbarLabel: "Campo Minado",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 6,
+    position: { x: 310, y: 46 },
+    size: { width: 450, height: 530 },
+    minWidth: 340,
+    minHeight: 430,
+  },
 };
 
 function findTopVisibleWindow(windows: Record<AppId, WindowState>, excludeId?: AppId): AppId | null {

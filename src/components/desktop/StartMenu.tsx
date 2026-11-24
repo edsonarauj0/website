@@ -90,6 +90,9 @@ export function StartMenu() {
                 <button type="button" onClick={() => openWindow("contact")}>
                   Contato
                 </button>
+                <button type="button" onClick={() => openWindow("minesweeper")}>
+                  Campo Minado
+                </button>
                 <hr className="start-divider" />
                 <a href={PROFILE.github} target="_blank" rel="noreferrer" onClick={closeStartMenu}>
                   GitHub ↗

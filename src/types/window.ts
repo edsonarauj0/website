@@ -1,4 +1,4 @@
-export type AppId = "readme" | "about" | "projects" | "photos" | "skills" | "contact";
+export type AppId = "readme" | "about" | "projects" | "photos" | "skills" | "contact" | "minesweeper";
 
 export interface WindowPosition {
   x: number;
