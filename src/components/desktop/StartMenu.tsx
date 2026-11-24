@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { DESKTOP_SHORTCUTS, PROFILE } from "@/data/portfolio";
 import { useWindowStore } from "@/store/useWindowStore";
 import { AppIcon } from "@/components/icons/Win7Icons";
@@ -20,7 +20,7 @@ export function StartMenu() {
   return (
     <AnimatePresence>
       {isStartMenuOpen && (
-        <motion.aside
+        <m.aside
           initial={{ opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -123,7 +123,7 @@ export function StartMenu() {
               </div>
             </div>
           </div>
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );

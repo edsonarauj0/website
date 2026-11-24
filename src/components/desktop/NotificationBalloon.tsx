@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { PROJECTS } from "@/data/portfolio";
 import { useWindowStore } from "@/store/useWindowStore";
 import { AppIcon } from "@/components/icons/Win7Icons";
@@ -22,7 +22,7 @@ export function NotificationBalloon() {
   return (
     <AnimatePresence>
       {isBalloonVisible && (
-        <motion.aside
+        <m.aside
           key="win7-balloon"
           initial={{ opacity: 0, y: 18, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -64,7 +64,7 @@ export function NotificationBalloon() {
           </div>
 
           <span className="win7-balloon-arrow" aria-hidden="true" />
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );

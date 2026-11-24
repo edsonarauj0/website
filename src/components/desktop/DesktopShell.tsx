@@ -1,23 +1,48 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
 import { useWindowStore } from "@/store/useWindowStore";
 import { flushPendingStartup, unlockAudio } from "@/lib/win7Audio";
 import type { AppId } from "@/types/window";
 import { BootScreen } from "./BootScreen";
 import { DesktopIcons } from "./DesktopIcons";
 import { WindowFrame } from "./WindowFrame";
-import { NotificationBalloon } from "./NotificationBalloon";
-import { StartMenu } from "./StartMenu";
 import { Taskbar } from "./Taskbar";
 import { NotepadApp } from "@/components/apps/NotepadApp";
-import { AboutApp } from "@/components/apps/AboutApp";
-import { ProjectsApp } from "@/components/apps/ProjectsApp";
-import { PhotosPlayerApp } from "@/components/apps/PhotosPlayerApp";
-import { SkillsApp } from "@/components/apps/SkillsApp";
-import { ContactApp } from "@/components/apps/ContactApp";
-import { MinesweeperApp } from "@/components/apps/MinesweeperApp";
+
+const AboutApp = dynamic(() => import("@/components/apps/AboutApp").then((mod) => mod.AboutApp), {
+  ssr: false,
+});
+const ProjectsApp = dynamic(
+  () => import("@/components/apps/ProjectsApp").then((mod) => mod.ProjectsApp),
+  { ssr: false }
+);
+const PhotosPlayerApp = dynamic(
+  () => import("@/components/apps/PhotosPlayerApp").then((mod) => mod.PhotosPlayerApp),
+  { ssr: false }
+);
+const SkillsApp = dynamic(
+  () => import("@/components/apps/SkillsApp").then((mod) => mod.SkillsApp),
+  { ssr: false }
+);
+const ContactApp = dynamic(
+  () => import("@/components/apps/ContactApp").then((mod) => mod.ContactApp),
+  { ssr: false }
+);
+const MinesweeperApp = dynamic(
+  () => import("@/components/apps/MinesweeperApp").then((mod) => mod.MinesweeperApp),
+  { ssr: false }
+);
+const StartMenu = dynamic(() => import("./StartMenu").then((mod) => mod.StartMenu), {
+  ssr: false,
+});
+const NotificationBalloon = dynamic(
+  () => import("./NotificationBalloon").then((mod) => mod.NotificationBalloon),
+  { ssr: false }
+);
 
 function renderAppContent(id: AppId): ReactNode {
   switch (id) {
@@ -41,6 +66,8 @@ function renderAppContent(id: AppId): ReactNode {
 export function DesktopShell() {
   const windows = useWindowStore((s) => s.windows);
   const bootPhase = useWindowStore((s) => s.bootPhase);
+  const isStartMenuOpen = useWindowStore((s) => s.isStartMenuOpen);
+  const isBalloonVisible = useWindowStore((s) => s.isBalloonVisible);
   const hasTriggeredProjectNotif = useWindowStore((s) => s.hasTriggeredProjectNotif);
   const closeStartMenu = useWindowStore((s) => s.closeStartMenu);
   const selectIcon = useWindowStore((s) => s.selectIcon);
@@ -75,31 +102,42 @@ export function DesktopShell() {
   const openWindows = Object.values(windows).filter((win) => win.isOpen);
 
   return (
-    <main
-      className="aero-desktop"
-      onClick={() => {
-        closeStartMenu();
-        selectIcon(null);
-      }}
-    >
-      <div className="aero-wallpaper-glow" aria-hidden="true" />
+    <LazyMotion features={domAnimation}>
+      <main
+        className="aero-desktop"
+        onClick={() => {
+          closeStartMenu();
+          selectIcon(null);
+        }}
+      >
+        <Image
+          src="/wallpapers/aero-wallpaper.jpeg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={85}
+          className="aero-wallpaper-img"
+        />
+        <div className="aero-wallpaper-glow" aria-hidden="true" />
 
-      <div className="desktop-workspace">
-        <DesktopIcons />
+        <div className="desktop-workspace">
+          <DesktopIcons />
 
-        <AnimatePresence>
-          {openWindows.map((win) => (
-            <WindowFrame key={win.id} win={win}>
-              {renderAppContent(win.id)}
-            </WindowFrame>
-          ))}
-        </AnimatePresence>
-      </div>
+          <AnimatePresence initial={false}>
+            {openWindows.map((win) => (
+              <WindowFrame key={win.id} win={win}>
+                {renderAppContent(win.id)}
+              </WindowFrame>
+            ))}
+          </AnimatePresence>
+        </div>
 
-      <NotificationBalloon />
-      <StartMenu />
-      <Taskbar />
-      <BootScreen />
-    </main>
+        {isBalloonVisible && <NotificationBalloon />}
+        {isStartMenuOpen && <StartMenu />}
+        <Taskbar />
+        <BootScreen />
+      </main>
+    </LazyMotion>
   );
 }

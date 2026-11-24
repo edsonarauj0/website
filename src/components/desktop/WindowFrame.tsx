@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Rnd } from "react-rnd";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useWindowStore } from "@/store/useWindowStore";
 import { AppIcon } from "@/components/icons/Win7Icons";
 import type { WindowState } from "@/types/window";
@@ -88,7 +88,7 @@ export function WindowFrame({ win, children }: WindowFrameProps) {
         );
       }}
     >
-      <motion.div
+      <m.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -132,7 +132,7 @@ export function WindowFrame({ win, children }: WindowFrameProps) {
         </div>
 
         <div className="window-body aero-window-body">{children}</div>
-      </motion.div>
+      </m.div>
     </Rnd>
   );
 }

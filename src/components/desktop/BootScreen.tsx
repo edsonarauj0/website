@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 import { useWindowStore } from "@/store/useWindowStore";
 import {
@@ -27,7 +27,7 @@ export function BootScreen() {
     if (bootPhase === "booting") {
       const toWelcome = setTimeout(() => {
         setBootPhase("welcome");
-      }, 2800);
+      }, 650);
       return () => clearTimeout(toWelcome);
     }
 
@@ -42,7 +42,7 @@ export function BootScreen() {
 
       const toReady = setTimeout(() => {
         setBootPhase("ready");
-      }, 1900);
+      }, 550);
       return () => clearTimeout(toReady);
     }
   }, [bootPhase, setBootPhase]);
@@ -68,11 +68,11 @@ export function BootScreen() {
   return (
     <AnimatePresence>
       {bootPhase !== "ready" && (
-        <motion.div
+        <m.div
           key="win7-boot-overlay"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.55, ease: "easeInOut" }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
           className={`boot-screen ${bootPhase === "welcome" ? "is-welcome" : "is-booting"}`}
           onClick={() => {
             if (!soundReady) {
@@ -82,81 +82,54 @@ export function BootScreen() {
         >
           <AnimatePresence mode="wait">
             {bootPhase === "booting" ? (
-              <motion.div
+              <m.div
                 key="boot-stage"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.18 }}
                 className="boot-stage"
               >
                 <div className="boot-orbs-container" aria-hidden="true">
                   <div className="boot-halo" />
 
-                  <motion.span
+                  <m.span
                     className="boot-orb orb-red"
-                    initial={{ x: -58, y: -46, scale: 0.35, opacity: 0 }}
-                    animate={{
-                      x: [-58, -14, -13],
-                      y: [-46, -12, -11],
-                      scale: [0.35, 1.08, 1],
-                      opacity: [0, 1, 1],
-                    }}
-                    transition={{ duration: 1.5, ease: "easeInOut" }}
+                    initial={{ x: -46, y: -36, scale: 0.5 }}
+                    animate={{ x: -13, y: -11, scale: 1 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
                   />
-                  <motion.span
+                  <m.span
                     className="boot-orb orb-green"
-                    initial={{ x: 58, y: -42, scale: 0.35, opacity: 0 }}
-                    animate={{
-                      x: [58, 14, 13],
-                      y: [-42, -10, -9],
-                      scale: [0.35, 1.08, 1],
-                      opacity: [0, 1, 1],
-                    }}
-                    transition={{ duration: 1.55, delay: 0.08, ease: "easeInOut" }}
+                    initial={{ x: 46, y: -34, scale: 0.5 }}
+                    animate={{ x: 13, y: -9, scale: 1 }}
+                    transition={{ duration: 0.52, ease: "easeOut" }}
                   />
-                  <motion.span
+                  <m.span
                     className="boot-orb orb-blue"
-                    initial={{ x: -56, y: 48, scale: 0.35, opacity: 0 }}
-                    animate={{
-                      x: [-56, -14, -13],
-                      y: [48, 13, 12],
-                      scale: [0.35, 1.08, 1],
-                      opacity: [0, 1, 1],
-                    }}
-                    transition={{ duration: 1.55, delay: 0.14, ease: "easeInOut" }}
+                    initial={{ x: -44, y: 38, scale: 0.5 }}
+                    animate={{ x: -13, y: 12, scale: 1 }}
+                    transition={{ duration: 0.52, ease: "easeOut" }}
                   />
-                  <motion.span
+                  <m.span
                     className="boot-orb orb-yellow"
-                    initial={{ x: 58, y: 46, scale: 0.35, opacity: 0 }}
-                    animate={{
-                      x: [58, 14, 13],
-                      y: [46, 14, 13],
-                      scale: [0.35, 1.08, 1],
-                      opacity: [0, 1, 1],
-                    }}
-                    transition={{ duration: 1.6, delay: 0.2, ease: "easeInOut" }}
+                    initial={{ x: 46, y: 36, scale: 0.5 }}
+                    animate={{ x: 13, y: 13, scale: 1 }}
+                    transition={{ duration: 0.54, ease: "easeOut" }}
                   />
                 </div>
 
-                <motion.p
-                  className="boot-title"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.45, duration: 0.6 }}
-                >
-                  Iniciando o Portfólio
-                </motion.p>
+                <p className="boot-title">Iniciando o Portfólio</p>
 
                 <p className="boot-copyright">© Edson Araújo</p>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="welcome-stage"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.2 }}
                 className="welcome-stage"
               >
                 <div className="welcome-center">
@@ -168,14 +141,11 @@ export function BootScreen() {
                   <span>Portfólio</span>
                   <small>Edson Araújo</small>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 
-          <div
-            className="boot-controls"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="boot-controls" onClick={(e) => e.stopPropagation()}>
             {!soundReady && !isMuted && (
               <button type="button" className="boot-pill-btn" onClick={handleEnableSound}>
                 🔊 Ativar som
@@ -185,7 +155,7 @@ export function BootScreen() {
               Pular ▸
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

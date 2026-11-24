@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useWindowStore } from "@/store/useWindowStore";
 import { ActionFlagIcon, AppIcon, SpeakerIcon, StartOrbIcon } from "@/components/icons/Win7Icons";
 
@@ -105,7 +105,7 @@ export function Taskbar() {
           <ActionFlagIcon size={16} />
           <AnimatePresence>
             {projectNotificationCount > 0 && (
-              <motion.span
+              <m.span
                 key="tray-notif-dot"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}

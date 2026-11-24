@@ -28,16 +28,20 @@ body {
   height: 100dvh;
   overflow: hidden;
   background-color: #0b60c2;
-  background-image: url("/wallpapers/aero-wallpaper.jpeg");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+}
+
+.aero-wallpaper-img {
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .aero-wallpaper-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
   background: linear-gradient(
     to top,
     rgba(4, 18, 38, 0.16) 0%,
@@ -47,6 +51,7 @@ body {
 
 .desktop-workspace {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: calc(100vh - var(--taskbar-height));
   height: calc(100dvh - var(--taskbar-height));
@@ -54,6 +59,9 @@ body {
 }
 
 .desktop-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   position: absolute;
   top: 16px;
   left: 16px;
@@ -64,6 +72,11 @@ body {
   align-content: flex-start;
   gap: 10px;
   z-index: 1;
+}
+
+.desktop-icon-item {
+  display: flex;
+  justify-content: center;
 }
 
 .desktop-icon {
@@ -821,6 +834,7 @@ body {
 
 .taskbar-tray {
   flex-shrink: 0;
+  min-width: 74px;
   padding: 2px 8px;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
@@ -830,6 +844,7 @@ body {
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .tray-time {
@@ -1013,15 +1028,14 @@ body {
 }
 
 .boot-screen.is-booting {
-  background: #000000;
+  background: rgba(3, 12, 26, 0.84);
   color: #ffffff;
 }
 
 .boot-screen.is-welcome {
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(120, 224, 255, 0.45) 0%, transparent 55%),
-    radial-gradient(ellipse at 25% 80%, rgba(78, 206, 184, 0.35) 0%, transparent 50%),
-    linear-gradient(160deg, #0b4a96 0%, #1577cc 48%, #0a3c78 100%);
+    radial-gradient(ellipse at 50% 35%, rgba(120, 224, 255, 0.36) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(11, 74, 150, 0.72) 0%, rgba(10, 60, 120, 0.78) 100%);
   color: #ffffff;
 }
 
@@ -2165,6 +2179,10 @@ button.wmp-library-card:not(:disabled):hover {
     overflow-y: auto;
   }
 
+  .desktop-icon-item {
+    width: 100%;
+  }
+
   .desktop-icon {
     width: 100%;
     max-width: 96px;
@@ -2341,6 +2359,7 @@ button.wmp-library-card:not(:disabled):hover {
   }
 
   .taskbar-tray {
+    min-width: 48px;
     padding: 2px 4px 2px 6px;
   }
 
