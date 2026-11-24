@@ -5,6 +5,11 @@ import { DESKTOP_SHORTCUTS } from "@/data/portfolio";
 import { useWindowStore } from "@/store/useWindowStore";
 import { AppIcon } from "@/components/icons/Win7Icons";
 
+function isTouchOrCompactScreen() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+}
+
 export function DesktopIcons() {
   const selectedIconId = useWindowStore((s) => s.selectedIconId);
   const projectNotificationCount = useWindowStore((s) => s.projectNotificationCount);
@@ -26,7 +31,11 @@ export function DesktopIcons() {
             className={`desktop-icon ${isSelected ? "is-selected" : ""}`}
             onClick={(e) => {
               e.stopPropagation();
-              selectIcon(shortcut.id);
+              if (isTouchOrCompactScreen()) {
+                openWindow(shortcut.id);
+              } else {
+                selectIcon(shortcut.id);
+              }
             }}
             onDoubleClick={(e) => {
               e.stopPropagation();

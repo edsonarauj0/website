@@ -25,6 +25,7 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background-color: #0b60c2;
   background-image: url("/wallpapers/aero-wallpaper.jpeg");
@@ -48,6 +49,7 @@ body {
   position: relative;
   width: 100%;
   height: calc(100vh - var(--taskbar-height));
+  height: calc(100dvh - var(--taskbar-height));
   overflow: hidden;
 }
 
@@ -2147,4 +2149,243 @@ button.wmp-library-card:not(:disabled):hover {
   font-weight: 700;
   font-size: 11px;
   color: #124070;
+}
+
+@media (max-width: 767px) {
+  .desktop-icons {
+    top: 14px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    justify-items: center;
+    gap: 12px 8px;
+    overflow-y: auto;
+  }
+
+  .desktop-icon {
+    width: 100%;
+    max-width: 96px;
+    padding: 8px 4px;
+    cursor: pointer;
+  }
+
+  .aero-window {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .aero-window-body {
+    margin: 0 3px 3px;
+  }
+
+  .explorer-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .explorer-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #ccd9e8;
+    padding: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .explorer-sidebar-heading {
+    display: none;
+  }
+
+  .explorer-nav-list {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .explorer-nav-list li {
+    flex-shrink: 0;
+  }
+
+  .explorer-nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 5px 10px;
+  }
+
+  .explorer-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .explorer-details {
+    max-height: 52%;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  .explorer-details-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .explorer-preview-box {
+    max-height: 150px;
+  }
+
+  .about-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .system-specs {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  .system-specs dd {
+    margin-bottom: 6px;
+  }
+
+  .about-actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+
+  .about-actions a,
+  .about-actions button {
+    flex: 1 1 auto;
+  }
+
+  .tabs menu[role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .wmp-topbar {
+    flex-wrap: wrap;
+    padding: 6px 8px;
+  }
+
+  .wmp-caption-meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .wmp-controls-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .wmp-status-pill {
+    display: none;
+  }
+
+  .wmp-library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 8px;
+  }
+
+  .start-menu {
+    left: 6px;
+    right: 6px;
+    width: auto;
+    max-height: calc(100dvh - var(--taskbar-height) - 14px);
+    overflow-y: auto;
+  }
+
+  .start-menu-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .start-menu-programs {
+    min-height: auto;
+  }
+
+  .start-user-badge {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0 6px;
+  }
+
+  .start-user-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .start-places {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .start-divider {
+    grid-column: 1 / -1;
+  }
+
+  .taskbar {
+    gap: 5px;
+    padding: 0 6px 0 4px;
+  }
+
+  .taskbar-app-btn {
+    max-width: 124px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+
+  .taskbar-tray {
+    padding: 2px 4px 2px 6px;
+  }
+
+  .tray-date {
+    display: none;
+  }
+
+  .win7-balloon {
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+
+  .win7-balloon-arrow {
+    right: 78px;
+  }
+
+  .welcome-heading {
+    font-size: 26px;
+  }
+
+  .boot-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .taskbar-app-btn {
+    max-width: 44px;
+    padding: 0 8px;
+    justify-content: center;
+  }
+
+  .taskbar-app-label {
+    display: none;
+  }
+
+  .wmp-controls-group {
+    order: 2;
+  }
+
+  .wmp-transport {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
 }
