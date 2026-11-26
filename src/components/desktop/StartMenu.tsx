@@ -11,6 +11,8 @@ export function StartMenu() {
   const openWindow = useWindowStore((s) => s.openWindow);
   const closeStartMenu = useWindowStore((s) => s.closeStartMenu);
   const restartComputer = useWindowStore((s) => s.restartComputer);
+  const showGadgets = useWindowStore((s) => s.showGadgets);
+  const toggleGadgets = useWindowStore((s) => s.toggleGadgets);
   const [query, setQuery] = useState("");
 
   const filteredApps = DESKTOP_SHORTCUTS.filter((item) =>
@@ -75,6 +77,9 @@ export function StartMenu() {
               </div>
 
               <nav className="start-places" aria-label="Atalhos rápidos">
+                <button type="button" onClick={() => openWindow("computer")}>
+                  Computador
+                </button>
                 <button type="button" onClick={() => openWindow("about")}>
                   Sobre Mim
                 </button>
@@ -88,10 +93,28 @@ export function StartMenu() {
                   Habilidades
                 </button>
                 <button type="button" onClick={() => openWindow("contact")}>
-                  Contato
+                  Contato (MSN)
+                </button>
+                <button type="button" onClick={() => openWindow("browser")}>
+                  Internet Explorer
+                </button>
+                <button type="button" onClick={() => openWindow("calculator")}>
+                  Calculadora
                 </button>
                 <button type="button" onClick={() => openWindow("minesweeper")}>
                   Campo Minado
+                </button>
+                <button type="button" onClick={() => openWindow("memoryGame")}>
+                  Purble Pairs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    toggleGadgets();
+                    closeStartMenu();
+                  }}
+                >
+                  {showGadgets ? "Ocultar Gadgets" : "Mostrar Gadgets"}
                 </button>
                 <hr className="start-divider" />
                 <a href={PROFILE.github} target="_blank" rel="noreferrer" onClick={closeStartMenu}>

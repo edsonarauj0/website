@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Rnd } from "react-rnd";
 import { m } from "framer-motion";
 import { useWindowStore } from "@/store/useWindowStore";
@@ -32,12 +32,29 @@ function useViewport() {
 
 export function WindowFrame({ win, children }: WindowFrameProps) {
   const activeWindowId = useWindowStore((s) => s.activeWindowId);
+  const contactNudgeNonce = useWindowStore((s) => s.contactNudgeNonce);
   const focusWindow = useWindowStore((s) => s.focusWindow);
   const closeWindow = useWindowStore((s) => s.closeWindow);
   const minimizeWindow = useWindowStore((s) => s.minimizeWindow);
   const toggleMaximizeWindow = useWindowStore((s) => s.toggleMaximizeWindow);
   const updateWindowPosition = useWindowStore((s) => s.updateWindowPosition);
   const updateWindowSize = useWindowStore((s) => s.updateWindowSize);
+  const setWindowTransforming = useWindowStore((s) => s.setWindowTransforming);
+
+  const [isNudging, setIsNudging] = useState(false);
+  const prevNudgeNonceRef = useRef(contactNudgeNonce);
+
+  useEffect(() => {
+    if (win.id !== "contact") return;
+    if (contactNudgeNonce === prevNudgeNonceRef.current) return;
+    prevNudgeNonceRef.current = contactNudgeNonce;
+
+    setIsNudging(true);
+    const timer = setTimeout(() => {
+      setIsNudging(false);
+    }, 560);
+    return () => clearTimeout(timer);
+  }, [win.id, contactNudgeNonce]);
 
   const viewport = useViewport();
   const isMobile = viewport.width < MOBILE_BREAKPOINT;
@@ -74,10 +91,18 @@ export function WindowFrame({ win, children }: WindowFrameProps) {
       onMouseDown={() => {
         if (!isActive) focusWindow(win.id);
       }}
+      onDragStart={() => {
+        setWindowTransforming(true);
+      }}
       onDragStop={(_e, data) => {
+        setWindowTransforming(false);
         updateWindowPosition(win.id, { x: data.x, y: data.y });
       }}
+      onResizeStart={() => {
+        setWindowTransforming(true);
+      }}
       onResizeStop={(_e, _direction, ref, _delta, position) => {
+        setWindowTransforming(false);
         updateWindowSize(
           win.id,
           {
@@ -90,9 +115,22 @@ export function WindowFrame({ win, children }: WindowFrameProps) {
     >
       <m.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        animate={
+          isNudging
+            ? {
+                opacity: 1,
+                scale: 1,
+                x: [0, -12, 12, -10, 10, -8, 8, -5, 5, -2, 0],
+                y: [0, 6, -6, 5, -5, 4, -4, 2, -2, 1, 0],
+              }
+            : { opacity: 1, scale: 1, x: 0, y: 0 }
+        }
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        transition={{ duration: 0.16, ease: "easeOut" }}
+        transition={
+          isNudging
+            ? { duration: 0.54, ease: "easeInOut" }
+            : { duration: 0.16, ease: "easeOut" }
+        }
         className={`window glass aero-window ${isActive ? "active" : ""} ${
           isFullscreen ? "is-maximized" : ""
         }`}

@@ -9,7 +9,10 @@ export type Win7Sound =
   | "minimize"
   | "startMenu"
   | "boom"
-  | "victory";
+  | "victory"
+  | "recycleEmpty"
+  | "msnNudge"
+  | "msnMessage";
 
 const CUSTOM_SOUND_URLS: Partial<Record<Win7Sound, string>> = {};
 
@@ -247,6 +250,93 @@ function synthesizeSound(ctx: AudioContext, sound: Win7Sound) {
       playBellTone(ctx, master, 659.25, now + 0.1, 0.28, 0.15, "sine");
       playBellTone(ctx, master, 783.99, now + 0.2, 0.34, 0.16, "sine");
       playBellTone(ctx, master, 1046.5, now + 0.32, 0.65, 0.18, "sine");
+      break;
+    }
+
+    case "recycleEmpty": {
+      const sampleRate = ctx.sampleRate;
+      const bursts = [
+        { delay: 0.0, dur: 0.11, freq: 2400, q: 1.4, gain: 0.22 },
+        { delay: 0.08, dur: 0.14, freq: 3100, q: 1.8, gain: 0.26 },
+        { delay: 0.19, dur: 0.13, freq: 2100, q: 1.5, gain: 0.2 },
+        { delay: 0.29, dur: 0.14, freq: 3600, q: 2.0, gain: 0.15 },
+      ];
+
+      bursts.forEach((b) => {
+        const frameCount = Math.floor(sampleRate * b.dur);
+        const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < frameCount; i += 1) {
+          const t = i / frameCount;
+          const env = Math.sin(t * Math.PI) * (0.65 + 0.35 * Math.sin(t * 28));
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(b.freq, now + b.delay);
+        filter.Q.setValueAtTime(b.q, now + b.delay);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(b.gain, now + b.delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + b.delay + b.dur);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+
+        source.start(now + b.delay);
+        source.stop(now + b.delay + b.dur + 0.01);
+      });
+      break;
+    }
+
+    case "msnNudge": {
+      const pulses = [0.0, 0.14, 0.28];
+      pulses.forEach((delay) => {
+        const osc = ctx.createOscillator();
+        const mod = ctx.createOscillator();
+        const modGain = ctx.createGain();
+        const gain = ctx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(165, now + delay);
+        osc.frequency.linearRampToValueAtTime(135, now + delay + 0.1);
+
+        mod.type = "square";
+        mod.frequency.setValueAtTime(42, now + delay);
+        modGain.gain.setValueAtTime(55, now + delay);
+
+        gain.gain.setValueAtTime(0.001, now + delay);
+        gain.gain.linearRampToValueAtTime(0.24, now + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(620, now + delay);
+        filter.Q.setValueAtTime(1.6, now + delay);
+
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+
+        osc.start(now + delay);
+        mod.start(now + delay);
+        osc.stop(now + delay + 0.12);
+        mod.stop(now + delay + 0.12);
+      });
+      break;
+    }
+
+    case "msnMessage": {
+      playBellTone(ctx, master, 783.99, now, 0.16, 0.14, "sine");
+      playBellTone(ctx, master, 1046.5, now + 0.09, 0.18, 0.16, "sine");
+      playBellTone(ctx, master, 1318.51, now + 0.18, 0.34, 0.18, "sine");
       break;
     }
   }

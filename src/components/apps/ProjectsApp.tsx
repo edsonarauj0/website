@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { isEmbeddableProjectUrl, PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { useWindowStore } from "@/store/useWindowStore";
 import { AppIcon } from "@/components/icons/Win7Icons";
 
 type CategoryFilter = "Todos" | ProjectItem["category"];
 const CATEGORIES: CategoryFilter[] = ["Todos", "Full Stack", "Front-end", "Back-end"];
 
 export function ProjectsApp() {
+  const openInBrowser = useWindowStore((s) => s.openInBrowser);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("Todos");
   const [selectedProjectId, setSelectedProjectId] = useState<string>(PROJECTS[0]?.id ?? "");
 
@@ -99,12 +101,29 @@ export function ProjectsApp() {
                     <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer">
                       <button type="button">Ver Repositório</button>
                     </a>
-                    {selectedProject.liveUrl && (
-                      <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
-                        <button type="button" className="default">
-                          Abrir Site
+                    {selectedProject.liveUrl && isEmbeddableProjectUrl(selectedProject.liveUrl) ? (
+                      <>
+                        <button
+                          type="button"
+                          className="default"
+                          onClick={() =>
+                            openInBrowser(selectedProject.liveUrl!, selectedProject.name)
+                          }
+                        >
+                          Abrir no Internet Explorer
                         </button>
-                      </a>
+                        <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
+                          <button type="button">Nova Aba ↗</button>
+                        </a>
+                      </>
+                    ) : (
+                      selectedProject.liveUrl && (
+                        <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
+                          <button type="button" className="default">
+                            Abrir Site
+                          </button>
+                        </a>
+                      )
                     )}
                   </div>
                 </div>

@@ -1,4 +1,4 @@
-import type { DesktopShortcut } from "@/types/window";
+import type { BrowserBookmark, DesktopShortcut, RecycleBinItem } from "@/types/window";
 
 export interface ProjectItem {
   id: string;
@@ -60,6 +60,16 @@ export const PROFILE = {
 
 export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
   {
+    id: "recycleBin",
+    label: "Lixeira",
+    description: "Arquivos excluídos da área de trabalho",
+  },
+  {
+    id: "computer",
+    label: "Computador",
+    description: "Explorador de pastas e repositórios Git",
+  },
+  {
     id: "about",
     label: "Sobre Mim",
     description: "Perfil profissional, experiência e currículo",
@@ -81,8 +91,8 @@ export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
   },
   {
     id: "contact",
-    label: "Contato",
-    description: "Redes sociais e e-mail",
+    label: "Contato (MSN)",
+    description: "Converse no MSN Messenger e envie um e-mail",
   },
   {
     id: "readme",
@@ -93,6 +103,141 @@ export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
     id: "minesweeper",
     label: "Campo Minado",
     description: "Joguinho clássico dos anos 2000",
+  },
+  {
+    id: "memoryGame",
+    label: "Purble Pairs",
+    description: "Jogo da Memória inspirado no Purble Place",
+  },
+  {
+    id: "browser",
+    label: "Internet Explorer",
+    description: "Demos ao vivo dos projetos na Vercel",
+  },
+  {
+    id: "calculator",
+    label: "Calculadora",
+    description: "Calculadora clássica do Windows 7",
+  },
+];
+
+export const BROWSER_BOOKMARKS: BrowserBookmark[] = [
+  {
+    id: "helpdesk-demo",
+    projectId: "helpdesk",
+    title: "HelpDesk — Demo ao Vivo",
+    shortTitle: "HelpDesk",
+    url: "https://help-desk-front-end.vercel.app/login",
+    hostLabel: "Vercel",
+    summary:
+      "Sistema de atendimento e administração de chamados desenvolvido com Java, Spring Boot, TypeScript e MySQL.",
+    stack: ["Java", "Spring", "TypeScript", "MySQL", "Vercel"],
+    image: "/projects/helpdesk.png",
+    repoUrl: "https://github.com/edson-araujo/HelpDesk-backend",
+  },
+  {
+    id: "secret-number-demo",
+    projectId: "secret-number",
+    title: "Jogo Número Secreto — Demo ao Vivo",
+    shortTitle: "Número Secreto",
+    url: "https://jogo-numero-secreto-blue-nine.vercel.app/",
+    hostLabel: "Vercel",
+    summary:
+      "Jogo interativo em que você adivinha um número sorteado entre 0 e 1000 com dicas em tempo real.",
+    stack: ["JavaScript", "CSS3", "HTML5", "Vercel"],
+    image: "/projects/jogo-numero-secreto.png",
+    repoUrl: "https://github.com/edson-araujo/jogo-numero-secreto",
+  },
+];
+
+export function isEmbeddableProjectUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    return host.endsWith(".vercel.app") || host.endsWith(".up.railway.app");
+  } catch {
+    return false;
+  }
+}
+
+export const INITIAL_RECYCLE_BIN_ITEMS: RecycleBinItem[] = [
+  {
+    id: "index-final",
+    name: "index_v2_final_AGORA_VAI.html",
+    originalPath: "C:\\Users\\Edson\\Projetos\\Site",
+    deletedAt: "12/04/2023 23:41",
+    sizeLabel: "14 KB",
+    sizeKb: 14,
+    type: "Documento HTML",
+    kind: "html",
+    note: "Backup da quinta tentativa de centralizar uma div antes de aceitar o Flexbox.",
+  },
+  {
+    id: "tcc-definitivo",
+    name: "projeto_tcc_definitivo_FINAL2.zip",
+    originalPath: "C:\\Users\\Edson\\Documentos\\Faculdade",
+    deletedAt: "28/11/2023 03:18",
+    sizeLabel: "48,2 MB",
+    sizeKb: 49357,
+    type: "Pasta Compactada (ZIP)",
+    kind: "zip",
+    note: "Contém 14 versões quase idênticas e uma apresentação revisada às 3h da manhã.",
+  },
+  {
+    id: "msn-setup",
+    name: "WindowsLiveMessenger_2009_Plus.exe",
+    originalPath: "C:\\Users\\Edson\\Downloads",
+    deletedAt: "19/07/2011 19:05",
+    sizeLabel: "18,6 MB",
+    sizeKb: 19046,
+    type: "Aplicativo",
+    kind: "exe",
+    note: "Instalador clássico com suporte a chamar atenção, subnick de música e winks.",
+  },
+  {
+    id: "java-backup",
+    name: "codigo_sem_git_nao_apagar.java",
+    originalPath: "C:\\Users\\Edson\\Workspace\\Backup",
+    deletedAt: "03/08/2022 16:52",
+    sizeLabel: "8 KB",
+    sizeKb: 8,
+    type: "Arquivo Fonte Java",
+    kind: "code",
+    note: "Aquele arquivo com 800 linhas comentadas 'caso precise um dia'.",
+  },
+  {
+    id: "curriculo-antigo",
+    name: "curriculo_2019_comic_sans.docx",
+    originalPath: "C:\\Users\\Edson\\Documentos",
+    deletedAt: "15/02/2021 11:20",
+    sizeLabel: "112 KB",
+    sizeKb: 112,
+    type: "Documento do Word",
+    kind: "doc",
+    note: "Ainda bem que evoluímos o layout e a tipografia desde então.",
+  },
+  {
+    id: "linkin-park-ares",
+    name: "Linkin_Park_Numb_128kbps_Ares.mp3",
+    originalPath: "C:\\Users\\Edson\\Músicas",
+    deletedAt: "09/03/2010 21:47",
+    sizeLabel: "3,8 MB",
+    sizeKb: 3891,
+    type: "Áudio MP3",
+    kind: "audio",
+    note: "Baixado em 2010 a 45 KB/s (e por incrível que pareça não era vírus).",
+  },
+  {
+    id: "gta-cheats",
+    name: "codigos_gta_san_andreas.txt",
+    originalPath: "C:\\Users\\Edson\\Área de Trabalho",
+    deletedAt: "22/06/2012 15:10",
+    sizeLabel: "2 KB",
+    sizeKb: 2,
+    type: "Documento de Texto",
+    kind: "text",
+    note: "HESOYAM, AEZAKMI, BAGUVIX, RIPAZHA — memória muscular eterna.",
   },
 ];
 
@@ -185,11 +330,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "languages",
     label: "Linguagens",
     items: [
-      { name: "Java", level: 92, note: "Spring, Struts, APIs e testes" },
-      { name: "TypeScript e JavaScript (ES6+)", level: 90, note: "Front-end, tipagem e integrações" },
-      { name: "SQL / MySQL", level: 86, note: "Modelagem relacional e consultas" },
-      { name: "HTML5, CSS3 e Sass", level: 92, note: "Layouts responsivos e UI/UX" },
-      { name: "PHP e Markdown", level: 74, note: "Projetos Laravel e documentação" },
+      { name: "Java", level: 90, note: "Spring, Struts, APIs e testes" },
+      { name: "TypeScript e JavaScript (ES6+)", level: 80, note: "Front-end, tipagem e integrações" },
+      { name: "SQL / MySQL", level: 70, note: "Modelagem relacional e consultas" },
+      { name: "HTML5, CSS3 e Sass", level: 95, note: "Layouts responsivos e UI/UX" },
+      { name: "PHP e Markdown", level: 30, note: "Projetos Laravel e documentação" },
     ],
   },
   {

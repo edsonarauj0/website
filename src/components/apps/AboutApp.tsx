@@ -45,7 +45,7 @@ export function AboutApp() {
       </fieldset>
 
       <div className="about-actions">
-        <a href={PROFILE.resumePdf} target="_blank" rel="noreferrer">
+        <a href={PROFILE.resumePdf} download="Curriculo-Edson-Araujo.pdf">
           <button type="button">Baixar Currículo (PDF)</button>
         </a>
         <button type="button" onClick={() => openWindow("contact")}>

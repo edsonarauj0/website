@@ -1,9 +1,9 @@
 "use client";
 
 import { create } from "zustand";
-import { PROJECTS } from "@/data/portfolio";
+import { INITIAL_RECYCLE_BIN_ITEMS, PROJECTS } from "@/data/portfolio";
 import { playWin7Sound } from "@/lib/win7Audio";
-import type { AppId, WindowPosition, WindowSize, WindowState } from "@/types/window";
+import type { AppId, RecycleBinItem, WindowPosition, WindowSize, WindowState } from "@/types/window";
 
 export type BootPhase = "booting" | "welcome" | "ready";
 
@@ -19,8 +19,17 @@ interface WindowStore {
   projectNotificationCount: number;
   isBalloonVisible: boolean;
   hasTriggeredProjectNotif: boolean;
+  recycleBinItems: RecycleBinItem[];
+  browserLaunchRequest: { url: string; title?: string; nonce: number } | null;
+  isWindowTransforming: boolean;
+  contactNudgeNonce: number;
+  showGadgets: boolean;
 
   openWindow: (id: AppId) => void;
+  openInBrowser: (url: string, title?: string) => void;
+  setWindowTransforming: (active: boolean) => void;
+  triggerContactNudge: () => void;
+  toggleGadgets: () => void;
   closeWindow: (id: AppId) => void;
   minimizeWindow: (id: AppId) => void;
   toggleMaximizeWindow: (id: AppId) => void;
@@ -39,6 +48,10 @@ interface WindowStore {
   dismissBalloon: () => void;
   showBalloon: () => void;
   clearProjectNotifications: () => void;
+  emptyRecycleBin: () => void;
+  restoreRecycleItem: (itemId: string) => void;
+  restoreAllRecycleItems: () => void;
+  resetRecycleBin: () => void;
 }
 
 const INITIAL_WINDOWS: Record<AppId, WindowState> = {
@@ -109,16 +122,16 @@ const INITIAL_WINDOWS: Record<AppId, WindowState> = {
   },
   contact: {
     id: "contact",
-    title: "Contato",
-    taskbarLabel: "Contato",
+    title: "Edson Araújo - Windows Live Messenger",
+    taskbarLabel: "MSN (Contato)",
     isOpen: false,
     isMinimized: false,
     isMaximized: false,
     zIndex: 5,
-    position: { x: 290, y: 112 },
-    size: { width: 500, height: 430 },
-    minWidth: 380,
-    minHeight: 340,
+    position: { x: 245, y: 54 },
+    size: { width: 620, height: 520 },
+    minWidth: 420,
+    minHeight: 380,
   },
   minesweeper: {
     id: "minesweeper",
@@ -132,6 +145,71 @@ const INITIAL_WINDOWS: Record<AppId, WindowState> = {
     size: { width: 450, height: 530 },
     minWidth: 340,
     minHeight: 430,
+  },
+  memoryGame: {
+    id: "memoryGame",
+    title: "Purble Pairs - Jogo da Memória",
+    taskbarLabel: "Purble Pairs",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 7,
+    position: { x: 270, y: 36 },
+    size: { width: 520, height: 585 },
+    minWidth: 360,
+    minHeight: 460,
+  },
+  browser: {
+    id: "browser",
+    title: "Windows Internet Explorer",
+    taskbarLabel: "Internet Explorer",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 7,
+    position: { x: 115, y: 28 },
+    size: { width: 920, height: 610 },
+    minWidth: 460,
+    minHeight: 360,
+  },
+  calculator: {
+    id: "calculator",
+    title: "Calculadora",
+    taskbarLabel: "Calculadora",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 8,
+    position: { x: 380, y: 80 },
+    size: { width: 310, height: 420 },
+    minWidth: 280,
+    minHeight: 390,
+  },
+  computer: {
+    id: "computer",
+    title: "Computador",
+    taskbarLabel: "Computador",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 9,
+    position: { x: 140, y: 42 },
+    size: { width: 820, height: 520 },
+    minWidth: 480,
+    minHeight: 360,
+  },
+  recycleBin: {
+    id: "recycleBin",
+    title: "Lixeira",
+    taskbarLabel: "Lixeira",
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 10,
+    position: { x: 195, y: 74 },
+    size: { width: 670, height: 440 },
+    minWidth: 440,
+    minHeight: 320,
   },
 };
 
@@ -159,6 +237,11 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
   projectNotificationCount: 0,
   isBalloonVisible: false,
   hasTriggeredProjectNotif: false,
+  recycleBinItems: INITIAL_RECYCLE_BIN_ITEMS,
+  browserLaunchRequest: null,
+  isWindowTransforming: false,
+  contactNudgeNonce: 0,
+  showGadgets: true,
 
   openWindow: (id) => {
     const { isMuted } = get();
@@ -186,6 +269,32 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
         },
       };
     });
+  },
+
+  openInBrowser: (url, title) => {
+    const state = get();
+    set({
+      browserLaunchRequest: {
+        url,
+        title,
+        nonce: Date.now() + Math.random(),
+      },
+    });
+    state.openWindow("browser");
+  },
+
+  setWindowTransforming: (active) => set({ isWindowTransforming: active }),
+
+  triggerContactNudge: () => {
+    const { isMuted } = get();
+    void playWin7Sound("msnNudge", isMuted);
+    set((state) => ({ contactNudgeNonce: state.contactNudgeNonce + 1 }));
+  },
+
+  toggleGadgets: () => {
+    const { isMuted } = get();
+    void playWin7Sound("click", isMuted);
+    set((state) => ({ showGadgets: !state.showGadgets }));
   },
 
   closeWindow: (id) => {
@@ -357,6 +466,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       isBalloonVisible: false,
       hasTriggeredProjectNotif: false,
       selectedIconId: null,
+      recycleBinItems: INITIAL_RECYCLE_BIN_ITEMS,
     });
   },
 
@@ -400,4 +510,32 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       projectNotificationCount: 0,
       isBalloonVisible: false,
     }),
+
+  emptyRecycleBin: () => {
+    const { recycleBinItems, isMuted } = get();
+    if (recycleBinItems.length === 0) return;
+    void playWin7Sound("recycleEmpty", isMuted);
+    set({ recycleBinItems: [] });
+  },
+
+  restoreRecycleItem: (itemId) => {
+    const { isMuted } = get();
+    void playWin7Sound("click", isMuted);
+    set((state) => ({
+      recycleBinItems: state.recycleBinItems.filter((item) => item.id !== itemId),
+    }));
+  },
+
+  restoreAllRecycleItems: () => {
+    const { recycleBinItems, isMuted } = get();
+    if (recycleBinItems.length === 0) return;
+    void playWin7Sound("click", isMuted);
+    set({ recycleBinItems: [] });
+  },
+
+  resetRecycleBin: () => {
+    const { isMuted } = get();
+    void playWin7Sound("click", isMuted);
+    set({ recycleBinItems: INITIAL_RECYCLE_BIN_ITEMS });
+  },
 }));

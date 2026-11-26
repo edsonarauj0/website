@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { CERTIFICATIONS, SKILL_GROUPS } from "@/data/portfolio";
 
+function getProgressBarStateClass(level: number): string | undefined {
+  if (level < 30) return "error";
+  if (level <= 70) return "paused";
+  return undefined;
+}
+
 export function SkillsApp() {
   const [activeTab, setActiveTab] = useState<string>(SKILL_GROUPS[0].id);
   const currentGroup = SKILL_GROUPS.find((g) => g.id === activeTab);
@@ -51,6 +57,7 @@ export function SkillsApp() {
                 </div>
                 <div
                   role="progressbar"
+                  className={getProgressBarStateClass(skill.level)}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={skill.level}

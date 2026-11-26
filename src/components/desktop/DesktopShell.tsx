@@ -9,6 +9,7 @@ import { flushPendingStartup, unlockAudio } from "@/lib/win7Audio";
 import type { AppId } from "@/types/window";
 import { BootScreen } from "./BootScreen";
 import { DesktopIcons } from "./DesktopIcons";
+import { DesktopGadgets } from "./DesktopGadgets";
 import { WindowFrame } from "./WindowFrame";
 import { Taskbar } from "./Taskbar";
 import { NotepadApp } from "@/components/apps/NotepadApp";
@@ -36,6 +37,27 @@ const MinesweeperApp = dynamic(
   () => import("@/components/apps/MinesweeperApp").then((mod) => mod.MinesweeperApp),
   { ssr: false }
 );
+const MemoryGameApp = dynamic(
+  () => import("@/components/apps/MemoryGameApp").then((mod) => mod.MemoryGameApp),
+  { ssr: false }
+);
+const InternetExplorerApp = dynamic(
+  () =>
+    import("@/components/apps/InternetExplorerApp").then((mod) => mod.InternetExplorerApp),
+  { ssr: false }
+);
+const CalculatorApp = dynamic(
+  () => import("@/components/apps/CalculatorApp").then((mod) => mod.CalculatorApp),
+  { ssr: false }
+);
+const MyComputerApp = dynamic(
+  () => import("@/components/apps/MyComputerApp").then((mod) => mod.MyComputerApp),
+  { ssr: false }
+);
+const RecycleBinApp = dynamic(
+  () => import("@/components/apps/RecycleBinApp").then((mod) => mod.RecycleBinApp),
+  { ssr: false }
+);
 const StartMenu = dynamic(() => import("./StartMenu").then((mod) => mod.StartMenu), {
   ssr: false,
 });
@@ -60,6 +82,16 @@ function renderAppContent(id: AppId): ReactNode {
       return <ContactApp />;
     case "minesweeper":
       return <MinesweeperApp />;
+    case "memoryGame":
+      return <MemoryGameApp />;
+    case "browser":
+      return <InternetExplorerApp />;
+    case "calculator":
+      return <CalculatorApp />;
+    case "computer":
+      return <MyComputerApp />;
+    case "recycleBin":
+      return <RecycleBinApp />;
   }
 }
 
@@ -123,6 +155,7 @@ export function DesktopShell() {
 
         <div className="desktop-workspace">
           <DesktopIcons />
+          <DesktopGadgets />
 
           <AnimatePresence initial={false}>
             {openWindows.map((win) => (
