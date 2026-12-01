@@ -19,6 +19,7 @@ interface WindowStore {
   projectNotificationCount: number;
   isBalloonVisible: boolean;
   hasTriggeredProjectNotif: boolean;
+  hasAutoOpenedAbout: boolean;
   recycleBinItems: RecycleBinItem[];
   browserLaunchRequest: { url: string; title?: string; nonce: number } | null;
   isWindowTransforming: boolean;
@@ -45,6 +46,7 @@ interface WindowStore {
   restartComputer: () => void;
   toggleMute: () => void;
   triggerProjectNotification: () => void;
+  triggerAutoOpenAbout: () => void;
   dismissBalloon: () => void;
   showBalloon: () => void;
   clearProjectNotifications: () => void;
@@ -77,7 +79,7 @@ const INITIAL_WINDOWS: Record<AppId, WindowState> = {
     isMaximized: false,
     zIndex: 1,
     position: { x: 210, y: 88 },
-    size: { width: 580, height: 420 },
+    size: { width: 580, height: 460 },
     minWidth: 420,
     minHeight: 320,
   },
@@ -237,6 +239,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
   projectNotificationCount: 0,
   isBalloonVisible: false,
   hasTriggeredProjectNotif: false,
+  hasAutoOpenedAbout: false,
   recycleBinItems: INITIAL_RECYCLE_BIN_ITEMS,
   browserLaunchRequest: null,
   isWindowTransforming: false,
@@ -256,6 +259,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
         topZIndex: nextZ,
         activeWindowId: id,
         isStartMenuOpen: false,
+        hasAutoOpenedAbout: id === "about" ? true : state.hasAutoOpenedAbout,
         projectNotificationCount: clearingProjects ? 0 : state.projectNotificationCount,
         isBalloonVisible: clearingProjects ? false : state.isBalloonVisible,
         windows: {
@@ -460,11 +464,15 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
     const { isMuted } = get();
     void playWin7Sound("windowClose", isMuted);
     set({
+      windows: INITIAL_WINDOWS,
+      activeWindowId: "readme",
+      topZIndex: 10,
       bootPhase: "booting",
       isStartMenuOpen: false,
       projectNotificationCount: 0,
       isBalloonVisible: false,
       hasTriggeredProjectNotif: false,
+      hasAutoOpenedAbout: false,
       selectedIconId: null,
       recycleBinItems: INITIAL_RECYCLE_BIN_ITEMS,
     });
@@ -493,6 +501,18 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
       projectNotificationCount: PROJECTS.length,
       isBalloonVisible: true,
     });
+  },
+
+  triggerAutoOpenAbout: () => {
+    const state = get();
+    if (state.hasAutoOpenedAbout) return;
+
+    if (state.windows.about.isOpen) {
+      set({ hasAutoOpenedAbout: true });
+      return;
+    }
+
+    state.openWindow("about");
   },
 
   dismissBalloon: () => {

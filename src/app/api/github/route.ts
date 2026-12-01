@@ -26,7 +26,7 @@ export async function GET() {
     publicRepos: Math.max(18, PROJECTS.length),
     recentEvents: 24,
     activityPercent: 72,
-    lastRepo: "website-edsonaraujo",
+    lastRepo: "website",
     heatmap: buildFallbackHeatmap(),
     source: "fallback" as const,
   };
@@ -75,7 +75,7 @@ export async function GET() {
     }
 
     const totalRecent = eventsData.length;
-    const lastRepoFull = eventsData[0]?.repo?.name ?? `${username}/website-edsonaraujo`;
+    const lastRepoFull = eventsData[0]?.repo?.name ?? `${username}/website`;
     const lastRepo = lastRepoFull.includes("/") ? lastRepoFull.split("/")[1] : lastRepoFull;
     const activityPercent = Math.min(98, Math.max(22, Math.round((totalRecent / 30) * 100)));
     const hasHeat = buckets.some((v) => v > 0);

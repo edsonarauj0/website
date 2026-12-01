@@ -40,21 +40,21 @@ export const PROFILE = {
   role: "Desenvolvedor Full Stack",
   location: "Santos, São Paulo - Brasil",
   company: "AGE Technology",
-  education: "Engenharia da Computação (Faculdade Descomplica)",
+  education: "Engenharia de Software",
   avatar: "/photos/euDeToca.jpg",
   resumePdf: "/docs/Curriculo-Edson-Araujo.pdf",
   osEdition: "Portfólio OS",
   processor: "Java / Spring, React, Next.js e TypeScript",
-  memory: "3+ anos de experiência | 1000+ commits",
+  memory: "4+ anos de experiência | 1000+ commits",
   systemType: "Desenvolvimento Full Stack (64 bits)",
   bio: [
     "Eu sou desenvolvedor Web em Santos, São Paulo - Brasil. Meu foco durante anos foi desenvolvimento Full Stack Java com Spring e React. Atualmente também atuo em projetos com Next.js, TypeScript e TailwindCSS para criar boas experiências de usuário.",
-    "Passei a maior parte da minha vida interessado em tecnologia e comida, sempre construindo coisas com ambos. Na adolescência eu era o típico nerd de computador: mexia com hardware, montava PCs, modificava jogos, fazia sites em WordPress e jogava bastante. A maior parte disso ainda é verdade hoje em dia.",
+    "Passei a maior parte da minha vida interessado em tecnologia, sempre construindo coisas. Na adolescência eu era o típico nerd de computador: mexia com hardware, montava PCs, modificava jogos, fazia sites em WordPress e jogava bastante. A maior parte disso ainda é verdade hoje em dia.",
   ],
   email: "edsonaraujo.dev@gmail.com",
   github: "https://github.com/edsonarauj0",
   linkedin: "https://www.linkedin.com/in/edson-alves-araujo/",
-  instagram: "https://www.instagram.com/edsonaraujo013/",
+  instagram: "https://www.instagram.com/eds0naraujo/",
   twitter: "https://twitter.com/eu_edsonaraujo",
 };
 
@@ -122,6 +122,45 @@ export const DESKTOP_SHORTCUTS: DesktopShortcut[] = [
 ];
 
 export const BROWSER_BOOKMARKS: BrowserBookmark[] = [
+  {
+    id: "bordolive-demo",
+    projectId: "bordolive",
+    title: "BordoLive — Demo ao Vivo",
+    shortTitle: "BordoLive",
+    url: "https://bordo-live.vercel.app/",
+    hostLabel: "Vercel",
+    summary:
+      "Plataforma multiusuário para tripulantes importarem escalas mensais em PDF e compartilharem um radar ao vivo com mapa MapLibre GL e telemetria ADS-B.",
+    stack: ["Next.js", "React", "TypeScript", "Firebase", "MapLibre GL", "Claude AI", "Vercel"],
+    image: "/projects/bordolive.png",
+    repoUrl: "https://github.com/edsonarauj0/bordo-Live",
+  },
+  {
+    id: "edgym-demo",
+    projectId: "edgym",
+    title: "EdGym — Demo ao Vivo",
+    shortTitle: "EdGym",
+    url: "https://ed-gym.vercel.app/",
+    hostLabel: "Vercel",
+    summary:
+      "Aplicação de acompanhamento de treinos e evolução na academia com Firebase, gráficos de progresso, gestão administrativa e assistente com Gemini AI.",
+    stack: ["React", "TypeScript", "Vite", "Firebase", "Gemini AI", "TailwindCSS", "Vercel"],
+    image: "/projects/edgym.png",
+    repoUrl: "https://github.com/edsonarauj0/EdGym",
+  },
+  {
+    id: "kofre-demo",
+    projectId: "kofre",
+    title: "Kofre — Demo ao Vivo",
+    shortTitle: "Kofre",
+    url: "https://kofre-frontend.vercel.app/",
+    hostLabel: "Vercel",
+    summary:
+      "Plataforma Full Stack de gestão financeira pessoal com Spring Boot, React, TypeScript, MySQL, Redis e importação inteligente de faturas em PDF com IA.",
+    stack: ["Java", "Spring Boot", "React", "TypeScript", "MySQL", "Redis", "Vercel"],
+    image: "/projects/kofre.png",
+    repoUrl: "https://github.com/edsonarauj0/kofre",
+  },
   {
     id: "helpdesk-demo",
     projectId: "helpdesk",
@@ -243,6 +282,83 @@ export const INITIAL_RECYCLE_BIN_ITEMS: RecycleBinItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "kofre",
+    name: "kofre - Gerenciador Financeiro Pessoal",
+    category: "Full Stack",
+    year: "2026",
+    summary:
+      "Plataforma completa de gestão financeira pessoal com dashboard interativo, controle de transações, contas, cartões, orçamentos, metas, agenda financeira e importação inteligente de faturas em PDF com IA.",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "MySQL",
+      "Redis",
+      "TailwindCSS",
+      "shadcn/ui",
+      "Vercel",
+    ],
+    image: "/projects/kofre.png",
+    repoUrl: "https://github.com/edsonarauj0/kofre",
+    liveUrl: "https://kofre-frontend.vercel.app/",
+  },
+  {
+    id: "edgym",
+    name: "EdGym - Plataforma de Treinos com IA",
+    category: "Full Stack",
+    year: "2026",
+    summary:
+      "Aplicação web para acompanhamento de treinos e evolução na academia, com painéis para alunos e administradores, registro de sessões, calendário, gráficos de progresso, biblioteca de exercícios e assistente de treinos com Gemini AI.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TailwindCSS",
+      "shadcn/ui",
+      "Firebase",
+      "Gemini AI",
+      "Zustand",
+      "Vercel",
+    ],
+    image: "/projects/edgym.png",
+    repoUrl: "https://github.com/edsonarauj0/EdGym",
+    liveUrl: "https://ed-gym.vercel.app/",
+  },
+  {
+    id: "bordolive",
+    name: "BordoLive - Radar de Escala de Voo ao Vivo de Tripulantes",
+    category: "Full Stack",
+    year: "2026",
+    summary:
+      "Plataforma multiusuário para comissários de bordo, chefes de cabine e pilotos importarem sua escala mensal em PDF (com parser nativo e fallback Claude AI) e compartilharem um radar interativo ao vivo com mapa MapLibre GL e telemetria ADS-B.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Firebase",
+      "MapLibre GL",
+      "Claude AI",
+      "TailwindCSS",
+      "Vercel",
+    ],
+    image: "/projects/bordolive.png",
+    repoUrl: "https://github.com/edsonarauj0/bordo-Live",
+    liveUrl: "https://bordo-live.vercel.app/",
+  },
+  {
+    id: "site-portfolio",
+    name: "Site Portfólio (Windows 7)",
+    category: "Front-end",
+    year: "2026",
+    summary:
+      "Portfólio interativo em estilo Windows 7 Aero com janelas arrastáveis, MSN Messenger, Internet Explorer com demos ao vivo, Meu Computador com árvore Git, Campo Minado, Purble Pairs, Lixeira, Calculadora e Gadgets.",
+    stack: ["Next.js", "TypeScript", "React", "Zustand", "Framer Motion", "7.css", "Vercel"],
+    image: "/projects/siteportfolio.png",
+    repoUrl: "https://github.com/edsonarauj0/website",
+    liveUrl: "https://website-edson-araujo.vercel.app/",
+  },
+  {
     id: "management-system",
     name: "Sistema de Gerenciamento",
     category: "Full Stack",
@@ -252,19 +368,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["AWS", "Spring", "Java", "MySQL", "React", "TailwindCSS", "shadcn/ui"],
     image: "/projects/managementSystem.png",
     repoUrl: "https://github.com/edson-araujo/systemManagement-frontend",
-    liveUrl: "http://systemmanagementedson.s3-website.us-east-2.amazonaws.com",
-  },
-  {
-    id: "site-portfolio",
-    name: "Site Portfólio",
-    category: "Front-end",
-    year: "2024",
-    summary:
-      "Site desenvolvido para mostrar meu trabalho, linha do tempo, currículo multilíngue e projetos pessoais.",
-    stack: ["TypeScript", "Next.js", "React", "TailwindCSS", "i18next"],
-    image: "/projects/siteportfolio.png",
-    repoUrl: "https://github.com/edson-araujo/website-edsonaraujo",
-    liveUrl: "https://www.edsonaraujo.tech",
   },
   {
     id: "helpdesk",
@@ -334,7 +437,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "TypeScript e JavaScript (ES6+)", level: 80, note: "Front-end, tipagem e integrações" },
       { name: "SQL / MySQL", level: 70, note: "Modelagem relacional e consultas" },
       { name: "HTML5, CSS3 e Sass", level: 95, note: "Layouts responsivos e UI/UX" },
-      { name: "PHP e Markdown", level: 30, note: "Projetos Laravel e documentação" },
+      { name: "PHP e Markdown", level: 20, note: "Projetos Laravel e documentação" },
     ],
   },
   {
@@ -352,11 +455,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "tools",
     label: "Cloud & Ferramentas",
     items: [
-      { name: "AWS e Vercel", level: 82, note: "S3, hospedagem e web services" },
+      {
+        name: "AWS e Vercel",
+        level: 82,
+        note: "AWS Lambda (integrações SOAP/REST, XML e JSON), S3 e hospedagem; deploy contínuo, variáveis de ambiente, API Routes e hospedagem Next.js/React/Vite na Vercel",
+      },
       { name: "Git e GitHub", level: 90, note: "Versionamento, code review e Scrum" },
-      { name: "IntelliJ IDEA, Eclipse e DevTools", level: 88, note: "Desenvolvimento e debug" },
       { name: "Figma, Photoshop e Illustrator", level: 78, note: "Protótipos e edição visual" },
-      { name: "Postman, NPM, WordPress e FTP", level: 84, note: "Testes de API e publicação" },
+      { name: "Postman, NPM, WordPress e FTP", level: 60, note: "Testes de API e publicação" },
     ],
   },
   {
@@ -365,7 +471,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: "Português", level: 100, note: "Nativo" },
       { name: "Inglês", level: 68, note: "Intermediário" },
-      { name: "Francês", level: 32, note: "Básico" },
+      { name: "Francês", level: 5, note: "Básico" },
     ],
   },
 ];

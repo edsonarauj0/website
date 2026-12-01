@@ -12,5 +12,26 @@
     "title": "Festa Junina",
     "caption": "Curtindo uma boa Festa Junina.",
     "date": "Momentos"
+  },
+  {
+    "id": "edson-exposicao",
+    "src": "/photos/exposicao-arte.jpg",
+    "title": "Exposição de Arte",
+    "caption": "Explorando instalações e arte contemporânea.",
+    "date": "Cultura"
+  },
+  {
+    "id": "boliche-litoral",
+    "src": "/photos/boliche-litoral.jpg",
+    "title": "Noite de Boliche",
+    "caption": "Em busca do strike perfeito no Litoral Fun Center.",
+    "date": "Lazer"
+  },
+  {
+    "id": "noite-cidade",
+    "src": "/photos/noite-sao-paulo.jpg",
+    "title": "Vista Noturna",
+    "caption": "Luzes da cidade vistas do alto em uma noite tranquila.",
+    "date": "Fotografia"
   }
 ]

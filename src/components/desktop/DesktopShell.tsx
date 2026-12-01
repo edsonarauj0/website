@@ -12,11 +12,8 @@ import { DesktopIcons } from "./DesktopIcons";
 import { DesktopGadgets } from "./DesktopGadgets";
 import { WindowFrame } from "./WindowFrame";
 import { Taskbar } from "./Taskbar";
+import { AboutApp } from "@/components/apps/AboutApp";
 import { NotepadApp } from "@/components/apps/NotepadApp";
-
-const AboutApp = dynamic(() => import("@/components/apps/AboutApp").then((mod) => mod.AboutApp), {
-  ssr: false,
-});
 const ProjectsApp = dynamic(
   () => import("@/components/apps/ProjectsApp").then((mod) => mod.ProjectsApp),
   { ssr: false }
@@ -101,9 +98,11 @@ export function DesktopShell() {
   const isStartMenuOpen = useWindowStore((s) => s.isStartMenuOpen);
   const isBalloonVisible = useWindowStore((s) => s.isBalloonVisible);
   const hasTriggeredProjectNotif = useWindowStore((s) => s.hasTriggeredProjectNotif);
+  const hasAutoOpenedAbout = useWindowStore((s) => s.hasAutoOpenedAbout);
   const closeStartMenu = useWindowStore((s) => s.closeStartMenu);
   const selectIcon = useWindowStore((s) => s.selectIcon);
   const triggerProjectNotification = useWindowStore((s) => s.triggerProjectNotification);
+  const triggerAutoOpenAbout = useWindowStore((s) => s.triggerAutoOpenAbout);
 
   useEffect(() => {
     const handleFirstInteraction = async () => {
@@ -130,6 +129,16 @@ export function DesktopShell() {
 
     return () => clearTimeout(timer);
   }, [bootPhase, hasTriggeredProjectNotif, triggerProjectNotification]);
+
+  useEffect(() => {
+    if (bootPhase !== "ready" || hasAutoOpenedAbout) return;
+
+    const timer = setTimeout(() => {
+      triggerAutoOpenAbout();
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [bootPhase, hasAutoOpenedAbout, triggerAutoOpenAbout]);
 
   const openWindows = Object.values(windows).filter((win) => win.isOpen);
 
